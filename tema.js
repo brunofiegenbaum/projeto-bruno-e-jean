@@ -1,5 +1,10 @@
 (function () {
-    var tema = localStorage.getItem('tema-marketplace') || 'escuro';
+    var tema = 'escuro';
+    try {
+        tema = localStorage.getItem('tema-marketplace') === 'claro' ? 'claro' : 'escuro';
+    } catch (erro) {
+        tema = 'escuro';
+    }
     document.documentElement.setAttribute('data-tema', tema);
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -16,7 +21,11 @@
             var atual = document.documentElement.getAttribute('data-tema');
             var novo = atual === 'escuro' ? 'claro' : 'escuro';
             document.documentElement.setAttribute('data-tema', novo);
-            localStorage.setItem('tema-marketplace', novo);
+            try {
+                localStorage.setItem('tema-marketplace', novo);
+            } catch (erro) {
+                botao.title = 'O tema será mantido apenas nesta página.';
+            }
             atualizar();
         });
         atualizar();

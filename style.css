@@ -21,7 +21,7 @@ html[data-tema="claro"] {
     --azul-suave: #e7f3ff;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fundo); color: var(--texto); font: 14px Arial, sans-serif; }
+body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; background: var(--fundo); color: var(--texto); font: 14px Arial, sans-serif; }
 a { color: var(--azul); text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1, h2, h3 { margin-top: 0; }
@@ -36,7 +36,7 @@ button { cursor: pointer; }
 .botao-primario:hover { filter: brightness(1.08); text-decoration: none; }
 .botao-tema, .botao-secundario { background: var(--campo); border: 1px solid var(--borda); color: var(--texto); padding: 9px 12px; border-radius: 6px; }
 .botao-perigo { background: var(--campo); border: 1px solid var(--borda); color: #f08080; padding: 9px 12px; border-radius: 6px; }
-.layout-marketplace { display: flex; min-height: calc(100vh - 58px); }
+.layout-marketplace { display: flex; flex: 1; }
 .menu-lateral { width: 280px; flex-shrink: 0; padding: 24px 16px; background: var(--painel); border-right: 1px solid var(--borda); }
 .menu-lateral h2 { font-size: 21px; margin-bottom: 20px; }
 .filtros { padding: 0; border: 0; background: transparent; }
@@ -91,11 +91,24 @@ input::placeholder { color: var(--secundario); }
 .acoes-formulario { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 .mensagem-erro { padding: 12px; border: 1px solid #d15e5e; border-radius: 6px; color: #f08080; margin: 15px 0; }
 .miniatura { width: 120px; height: 85px; object-fit: cover; border-radius: 6px; }
+fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+legend { font-size: 18px; font-weight: bold; padding: 0; }
+button:disabled { cursor: wait; opacity: 0.65; }
+fieldset:disabled button { cursor: not-allowed; }
+.mensagem-status { padding: 10px 0; }
+.mensagem-status:empty { display: none; }
+.rodape-site { margin-top: auto; padding: 18px 20px; text-align: center; background: var(--painel); border-top: 1px solid var(--borda); color: var(--secundario); }
+.pagina-interna, .pagina-formulario { width: 100%; }
+#foto-atual { margin-top: 12px; }
+caption { text-align: left; padding: 10px 0; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+html[data-tema="claro"] .mensagem-erro, html[data-tema="claro"] .botao-perigo { color: #a31919; }
 .usuarios-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; }
 .formulario-usuario .botao-primario { width: 100%; margin-top: 18px; }
 .titulo-tabela { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .quantidade-usuarios { color: var(--secundario); }
 .tabela-responsiva { overflow-x: auto; }
+.painel-usuarios, .painel-formulario { min-width: 0; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--borda); }
 th { color: var(--secundario); }
